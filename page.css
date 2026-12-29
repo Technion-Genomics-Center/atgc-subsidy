@@ -1,0 +1,329 @@
+/* The ATGC booking page — Mock A (design/booking/mock-a-website.html, chosen
+   2026-09-22): a sibling of the submission forms. The website's own tokens
+   (SubmissionForm/dist/assets/tokens.css): Raleway and Roboto, navy headings,
+   the logo's four colours and its rule. */
+:root {
+  --ink: #262626;
+  --navy: #112954;
+  --muted: #5f7488;
+  --faint: #93a4b5;
+  --line: #e3ebf2;
+  --soft-line: #eef3f7;
+  --ground: #f6f9fc;
+  --card: #ffffff;
+  --a: #1da5ff;          /* logo A */
+  --t: #fda13c;          /* logo T */
+  --g: #008187;          /* logo G */
+  --c: #e35b27;          /* logo C */
+  --accent: var(--navy);
+  --accent-ink: #ffffff;
+  --link: #0b7fd0;
+  --bad: #c4321b;
+  --good: #1c7a4d;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(17, 41, 84, .08);
+  --sans: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --display: Raleway, Roboto, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+/* Anything hidden stays hidden, whatever display its own rule gives it. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0; background: var(--card); color: var(--ink);
+  font: 400 15.5px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
+}
+.page { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+/* ── the forms' masthead ─────────────────────────────────────────────────── */
+.masthead {
+  display: flex; align-items: center; gap: 18px;
+  padding: 24px 0 16px; border-bottom: 4px solid var(--navy);
+}
+.masthead .logo { height: 72px; width: auto; }
+.masthead h1 {
+  margin: 0; flex: 1; font: 700 36px/1.1 var(--display); color: var(--navy); letter-spacing: -.5px;
+}
+.masthead h1 span { display: block; margin-top: 4px; font: 400 15px/1.4 var(--sans); color: var(--muted); letter-spacing: 0; }
+.who { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; font-size: 14px; color: var(--muted); }
+.who button.link { font-size: 14px; }
+
+nav.maintabs { display: flex; gap: 26px; margin: 16px 0 0; border-bottom: 1px solid var(--line); }
+nav.maintabs button {
+  border: 0; background: none; border-radius: 0; padding: 10px 0; margin-bottom: -1px;
+  font: 600 15px var(--display); color: var(--muted); border-bottom: 3px solid transparent;
+}
+nav.maintabs button.on { color: var(--navy); border-bottom-color: var(--a); }
+nav.maintabs .badge {
+  display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 6px; border-radius: 10px;
+  background: var(--c); color: #fff; font: 500 12px/20px var(--sans); text-align: center;
+}
+.rule {
+  height: 5px; width: 128px; border-radius: 3px; margin: 18px 0 22px;
+  background: linear-gradient(90deg, var(--a), var(--t) 34%, var(--g) 67%, var(--c));
+}
+
+main { padding: 0 0 50px; }
+footer.foot {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 16px 0 26px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13px;
+}
+footer.foot a { color: var(--faint); }
+
+h2 {
+  font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .09em;
+  color: var(--navy); margin: 26px 0 12px;
+}
+h2:first-child { margin-top: 0; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 18px 20px; margin-bottom: 16px;
+}
+.card.accent { border-left: 4px solid var(--a); }
+.card.plain { background: var(--ground); border: 0; box-shadow: none; }
+/* What must not be missed on a form - QC samples do not come back. */
+.notice {
+  display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+  border-left: 4px solid var(--c); background: #fff3ec; border-radius: 8px;
+  padding: 12px 14px; margin: 4px 0 14px; color: var(--ink); line-height: 1.5;
+  font: 400 14.5px var(--sans); text-transform: none; letter-spacing: 0;
+}
+.notice input { width: 18px; height: 18px; margin: 3px 0 0; flex: none; }
+.notice b { color: #a5370f; }
+.cta { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cta b { display: block; font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .09em; color: var(--navy); }
+
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.stack { display: grid; gap: 12px; max-width: 440px; }
+.muted { color: var(--muted); }
+.small { font-size: 13.5px; }
+.grow { flex: 1; }
+.nowrap { flex-wrap: nowrap; gap: 4px; }
+
+label {
+  display: grid; gap: 5px; font: 600 11.5px var(--sans); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--faint);
+}
+input, select, textarea {
+  font: 400 15px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink);
+  background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 0;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid rgba(29, 165, 255, .35); outline-offset: 1px; border-color: var(--a); }
+textarea { width: 100%; resize: vertical; }
+label.tick {
+  display: flex; flex-direction: row; align-items: center; gap: 8px;
+  font: 400 14.5px var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink);
+}
+label.tick input { width: auto; }
+
+button, a.button {
+  font: 600 14.5px var(--display); border-radius: 8px; padding: 9px 16px; cursor: pointer;
+  border: 1px solid var(--line); background: #fff; color: var(--navy); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+button.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+button.primary:hover { background: #0b1d3d; }
+button.link {
+  border: 0; background: none; color: var(--link); padding: 0; font: 500 14px var(--sans);
+}
+button.danger { background: #fff; border-color: #f3c9c9; color: var(--c); }
+button:disabled { opacity: .45; cursor: default; }
+a { color: var(--link); }
+
+.error { color: var(--bad); margin: 8px 0 0; }
+
+.status {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; font: 500 12.5px var(--sans);
+  background: var(--ground); color: var(--muted);
+}
+.status.new, .status.pending { background: rgba(29, 165, 255, .12); color: #0b6fb0; }
+.status.started { background: rgba(253, 161, 60, .18); color: #8a5a08; }
+.status.in-process { background: rgba(0, 129, 135, .12); color: var(--g); }
+.status.completed, .status.approved { background: #e9f6ef; color: var(--good); }
+.status.refused, .status.cancelled { background: #fdf0ed; color: var(--bad); }
+
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--soft-line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+th {
+  font: 600 11.5px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
+  border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+td input, td select { width: 100%; }
+td.narrow { min-width: 80px; }
+table.lines td, table.lines th { text-align: center; }
+table.lines td.comment { min-width: 150px; text-align: left; }
+/* Template and primer name, the two boxes that need room to type in. */
+table.form td:nth-child(2), table.form td:nth-child(7) { min-width: 170px; }
+/* Read in from a CSV: red for a name that is not the researcher's, amber for
+   one that matches several of theirs and needs settling by date. */
+input.unknown, select.unknown { border-color: #d64545; background: #fff6f6; }
+input.ambiguous { border-color: #d69a45; background: #fffaf0; }
+.remark { margin-top: 8px; }
+.remark p { margin: 0 0 4px; }
+table.form td:nth-child(3) { min-width: 130px; }
+table.form td:nth-child(9) { min-width: 90px; }
+
+/* ── order cards: where each order is ───────────────────────────────────── */
+.order-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.order-head strong { font: 500 15px var(--mono); color: var(--navy); }
+.steps { display: flex; margin: 14px 0 6px; }
+.step { flex: 1; position: relative; padding-top: 20px; font: 500 12.5px var(--sans); color: var(--faint); }
+.step::before { content: ""; position: absolute; top: 6px; left: 0; right: 0; height: 3px; background: var(--line); }
+.step::after {
+  content: ""; position: absolute; top: 0; left: 0; width: 15px; height: 15px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--line);
+}
+.step.done { color: var(--navy); }
+.step.done::before { background: var(--g); }
+.step.done::after { border-color: var(--g); background: var(--g); }
+.step.now { color: var(--navy); font-weight: 700; }
+.step.now::after { border-color: var(--t); }
+
+/* ── the side column ────────────────────────────────────────────────────── */
+.folder { display: flex; gap: 14px; align-items: center; text-decoration: none; }
+.folder .ico {
+  width: 44px; height: 44px; border-radius: 10px; background: rgba(29, 165, 255, .12);
+  display: grid; place-items: center; color: var(--a); font-size: 22px;
+}
+.folder b { color: var(--navy); }
+.group-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--soft-line); }
+.group-row:last-child { border-bottom: 0; }
+.invite { border-left: 4px solid var(--c); }
+
+/* staff sub-tabs, inside the page */
+.tabs { margin-bottom: 16px; }
+button.tab { border-radius: 999px; padding: 6px 14px; }
+button.tab.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* The tube picker: one box, a short list of your own tubes under it. */
+.picker { position: relative; }
+input.linked { border-color: var(--good); }
+.suggest {
+  position: fixed; z-index: 5; min-width: 280px; padding: 4px;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(17, 41, 84, .14); text-align: left; max-height: 280px; overflow-y: auto;
+}
+.suggest .option { padding: 7px 10px; border-radius: 7px; cursor: pointer; white-space: nowrap; font-size: 14px; }
+.suggest .option strong { font: 500 13.5px var(--mono); color: var(--navy); }
+.suggest .option:hover, .suggest .option.active { background: var(--ground); }
+
+/* Labels: one 38 x 12 mm CRYO-TAG per printed page (DYMO LabelWriter 450). */
+#print-sheet { display: none; }
+/* Sign in, with the short user guide beside it (2026-12-07). */
+.signin { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.guide { font-size: 14px; line-height: 1.5; }
+.guide h3 { margin: 14px 0 4px; font-size: 14px; color: var(--navy); }
+.guide p { margin: 0 0 6px; }
+.guide ul { margin: 4px 0 6px; padding-left: 18px; }
+.guide li { margin-bottom: 4px; }
+@media (max-width: 860px) { .signin { grid-template-columns: 1fr; } }
+
+@media print {
+  @page { size: 38mm 12mm; margin: 0; }
+  body { background: #fff; }
+  body > *:not(#print-sheet) { display: none !important; }
+  #print-sheet { display: block; }
+  .sticker {
+    width: 38mm; height: 12mm; display: flex; overflow: hidden; color: #000;
+    font-family: Arial, Helvetica, sans-serif; break-after: page; page-break-after: always;
+  }
+  .sticker-date {
+    writing-mode: vertical-rl; transform: rotate(180deg); font-size: 4.6pt;
+    width: 2.4mm; text-align: center; white-space: nowrap; overflow: hidden;
+  }
+  .sticker-text {
+    display: flex; flex-direction: column; justify-content: center; min-width: 0;
+    padding: 0 1mm 0 .8mm; line-height: 1.05;
+  }
+  .sticker-text b { font-size: 7.5pt; }
+  .sticker-text span { font-size: 6.5pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+.busy {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%);
+  background: var(--navy); color: #fff; border-radius: 20px; padding: 8px 16px;
+  display: flex; gap: 10px; align-items: center; font-size: 13px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .2; } }
+
+@media (max-width: 860px) {
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .page { padding: 0 16px; }
+  .masthead { flex-wrap: wrap; }
+  .masthead .logo { height: 54px; }
+  .masthead h1 { font-size: 28px; }
+  .who { align-items: flex-start; flex-direction: row; gap: 12px; width: 100%; }
+  nav.maintabs { gap: 18px; overflow-x: auto; }
+}
+
+/* The bench's results drop on a Sample QC order (2026-10-18). */
+.dropzone {
+  border: 2px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center;
+  color: var(--muted); cursor: pointer; margin-bottom: 8px;
+}
+.dropzone:hover, .dropzone.over { border-color: var(--a); color: var(--navy); background: rgba(29, 165, 255, .06); }
+.status.submitted { background: rgba(253, 161, 60, .18); color: #8a5a08; }
+
+/* New order: three ways in (2026-10-18). */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.tile {
+  display: grid; gap: 4px; text-align: left; padding: 16px 18px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--a);
+  box-shadow: var(--shadow); cursor: pointer; color: var(--ink);
+}
+.tile:nth-child(2) { border-left-color: var(--g); }
+.tile:nth-child(3) { border-left-color: var(--t); }
+.tile b { font: 700 14px var(--display); text-transform: uppercase; letter-spacing: .08em; color: var(--navy); }
+.tile:hover { border-color: var(--a); }
+
+/* Book an instrument: a week of it. */
+.week-nav { align-items: center; margin: 12px 0 6px; }
+table.week { table-layout: fixed; width: 100%; min-width: 560px; }
+table.week th { text-align: center; }
+table.week td { vertical-align: top; height: 72px; cursor: pointer; border: 1px solid var(--soft-line); padding: 4px; }
+table.week .on { background: rgba(29, 165, 255, .07); }
+.slot { font: 12px var(--mono); border-radius: 4px; padding: 2px 4px; margin-bottom: 3px; }
+.slot.taken { background: #eef1f5; color: var(--muted); }
+.slot.mine { background: rgba(0, 129, 135, .14); color: var(--g); font-weight: 600; }
+
+/* "Orders" with the results folder beside it. */
+.orders-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.orders-head h2 { margin-bottom: 8px; }
+
+/* Notices from the Admin app's Settings, and a suspended service (2026-12-08). */
+.board { border-left: 4px solid var(--line); padding: 12px 20px; }
+.board h2 { margin-bottom: 8px; }
+.board.on { border-left-color: var(--c); background: #fff3ec; }
+.board p { margin: 0 0 6px; white-space: pre-wrap; line-height: 1.5; }
+.board p:last-child { margin: 0; }
+dialog.popup { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px 24px; max-width: 460px; }
+dialog.popup::backdrop { background: rgba(17, 41, 84, .35); }
+dialog.popup .msg { white-space: pre-wrap; line-height: 1.5; margin-top: 0; }
+dialog.popup form { text-align: right; margin: 0; }
+
+/* ── required fields: a star while the field is required (the bench, 2026-12-14) */
+.star { display: none; color: var(--c); margin-left: 3px; font-weight: 700; }
+th .star,
+label:has(:required:not(:disabled):not([hidden])) > .label-text > .star { display: inline; }
+
+/* ── my orders: one row an order, its lines under its number (2026-12-14) */
+.order-list { padding-top: 4px; padding-bottom: 4px; }
+.order-row { border-bottom: 1px solid var(--soft-line); padding: 8px 0; }
+.order-row:last-child { border-bottom: 0; }
+.order-row .order-head { gap: 10px; }
+button.order-no {
+  font: 500 15px var(--mono); color: var(--navy); background: none; border: 0;
+  padding: 2px 4px 2px 0; cursor: pointer;
+}
+button.order-no::before { content: "▸"; display: inline-block; width: 1.1em; color: var(--faint); transition: transform .15s; }
+button.order-no.open::before { transform: rotate(90deg); }
+.order-detail { padding: 4px 0 6px; }

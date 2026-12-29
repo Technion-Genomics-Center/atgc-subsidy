@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATGC Subsidy request</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Crect width='32' height='32' rx='7' fill='%232F5460'/%3E%3Ctext x='16' y='16' fill='%23FFFFFF' font-family='Segoe UI,Helvetica,Arial,sans-serif' font-size='13.5' font-weight='700' text-anchor='middle' dominant-baseline='central' letter-spacing='-0.5'%3ESU%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700&family=Roboto:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="page.css">
+<style>
+.page{max-width:860px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:620px){.two{grid-template-columns:1fr}.masthead{flex-wrap:wrap}.masthead h1{font-size:28px}}
+label{color:var(--muted);font-size:14px;letter-spacing:0;text-transform:none;align-content:start}
+input,select{width:100%;padding:10px 12px;font-size:16px}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--bad);background:#fff6f4}
+.vat{color:#a5370f;background:#fff3ec;border-radius:6px;padding:2px 8px;font-weight:700}
+.say{font:400 14.5px var(--sans);min-height:0}.say:empty{display:none}
+.notice .say{display:block}.notice .say:empty{display:none}.say.bad{color:var(--bad)}.say.good{color:var(--good)}
+label.tick input{width:18px;height:18px;flex:none}
+.done{text-align:center;padding:50px 20px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <img class="logo" src="atgc_logo.jpg" alt="Azrieli Technion Genomics Center">
+    <h1>Subsidy request</h1>
+  </header>
+  <div class="rule"></div>
+  <main>
+  <form id="f" novalidate>
+    <div class="card"><h2>Declaration</h2>
+      <label class="notice"><input type="checkbox" name="industry" value="no"><span>I declare that this study was <b>not funded by industry or a company</b>.<span class="say bad"></span></span></label>
+      <label class="notice" style="margin-bottom:0"><input type="checkbox" name="ack" value="yes"><span>As a prerequisite for receiving this subsidy, I commit to acknowledge the Azrieli Foundation in the published work by adding: <b>“We acknowledge the support of the Azrieli Foundation for funding this research”</b>.<span class="say bad"></span></span></label>
+    </div>
+    <div class="card"><h2>Previous subsidy</h2><div class="two">
+      <label>Have you received subsidy from us in the past?<select name="past"><option value="">Choose</option><option>Yes</option><option>No</option></select><span class="say bad"></span></label>
+      <label id="pub" hidden>Was the subsidized project published?<select name="published"><option value="">Choose</option><option>Yes</option><option>No</option></select><span class="say bad"></span></label>
+      <label class="out" hidden>Was the ATGC acknowledged in that publication?<select name="acknowledged"><option value="">Choose</option><option>Yes</option><option>No</option></select><span class="say bad"></span></label>
+      <label class="out" hidden>Link to the publication<input name="publication" maxlength="300"><span class="say bad"></span></label>
+    </div></div>
+    <div class="card"><h2>Contact Information</h2><div class="two">
+      <label>Name<input name="submitted_by" autocomplete="name"><span class="say bad"></span></label>
+      <label>Email<input name="email" type="email" autocomplete="email"><span class="say bad"></span></label>
+      <label>PI<input name="pi_name"><span class="say bad"></span></label>
+      <label>Institute / faculty<select name="faculty"><option value="">Choose</option><optgroup label="Technion"><option>Medicine</option><option>Biology</option><option>Biotechnology and Food Engineering</option><option>Civil and Environmental Engineering</option><option>Biomedical Engineering</option><option>Chemical Engineering</option><option>Technion - Other</option></optgroup><optgroup label="Affiliated institutes"><option>Rambam</option><option>Bnai Zion Medical Center</option><option>Emek Medical Center</option></optgroup></select><span class="say bad"></span></label>
+    </div></div>
+    <div class="card"><h2>Project</h2><div class="two">
+      <label>Service<select name="application"><option value="">Choose</option><optgroup label="Basic, 40%"><option>16S/18S</option><option>Amplicon-seq</option><option>ChIP-seq</option><option>Cut&amp;Run</option><option>DNA-seq</option><option>miRNA-seq</option><option>NGS runs</option><option>RRBS</option></optgroup><optgroup label="Advanced, 70%"><option>CosMx</option><option>DNA-seq long reads</option><option>RNA-seq</option><option>scMultiomics</option><option>scRNA-seq</option><option>scRNA-seq + TCR/BCR</option><option>snATAC-seq</option><option>VisiumHD</option></optgroup></select><span class="say bad"></span></label>
+      <label>ATGC quote (PDF)<input type="file" name="quote_file" accept=".pdf"><span class="say bad"></span></label>
+      <label>ATGC quote number<input name="quote_no" placeholder="0000000-0000"><span class="say bad"></span></label>
+      <label><span>Total cost, NIS <span class="vat">before VAT</span></span><input name="amount" inputmode="decimal"><span class="say" id="amount-say" role="status"></span></label>
+      <label>Funding source<select name="funding"><option value="">Choose</option><option>ISF</option><option>ERC</option><option>EU</option><option>BSF</option><option>Technion procurement budget</option><option>Other</option></select><span class="say bad"></span></label>
+      
+    </div>
+    <label class="tick" id="anyway" hidden style="margin-top:12px"><input type="checkbox" name="anyway" value="yes"> Send it anyway</label></div>
+    <div class="card"><h2>Payment</h2><div class="two">
+      <label><span id="paid-l">Budget that paid</span><input name="active_budget" inputmode="numeric" maxlength="9"><span class="say bad"></span></label>
+      <label id="back">Budget for the refund (type 2070, starts with 712)<input name="reimbursement_budget" inputmode="numeric" maxlength="9" placeholder="712"><span class="say bad"></span></label>
+    </div></div>
+    <button class="primary" id="send">Send</button> <span class="say bad" id="fail" role="alert"></span>
+  </form>
+  <div class="card done" id="done" hidden><h2>Sent</h2><p>Your request number is <b id="rid"></b></p></div>
+  </main>
+  <footer class="foot"><span>Azrieli Technion Genomics Center · Technion</span><a href="https://atgc.net.technion.ac.il/" target="_blank" rel="noopener">atgc.net.technion.ac.il</a></footer>
+</div>
+<script src="config.js"></script><script src="seal.js"></script><script src="send.js"></script>
+<script>
+const f=document.getElementById('f'), RULE="flag", el=n=>f.elements[n];
+const box=n=>n==='amount'?document.getElementById('amount-say'):el(n).closest('label').querySelector('.say');
+function say(n,text,ok){const b=box(n);b.textContent=text||'';b.className='say '+(ok?'good':'bad');el(n).setAttribute('aria-invalid',!!text&&!ok);}
+const HOSPITALS=["Rambam", "Bnai Zion Medical Center", "Emek Medical Center"], hospital=()=>HOSPITALS.includes(el('faculty').value);
+function payer(){const h=hospital(),b=el('active_budget');
+  document.getElementById('paid-l').textContent=h?'Budget or order that paid':'Budget that paid';
+  b.inputMode=h?'text':'numeric';b.maxLength=h?120:9;say('active_budget','');
+  document.getElementById('back').hidden=h;if(h)el('reimbursement_budget').value='';refund();}
+el('faculty').addEventListener('change',payer);
+function earlier(){const past=el('past').value==='Yes';document.getElementById('pub').hidden=!past;
+  if(!past){el('published').value='';say('published','')}
+  const out=el('published').value==='Yes';document.querySelectorAll('.out').forEach(x=>x.hidden=!out);
+  if(!out)for(const n of ['acknowledged','publication']){el(n).value='';say(n,'')}}
+for(const n of ['past','published'])el(n).addEventListener('change',earlier);
+f.addEventListener('input',e=>{const n=e.target.name;if(n&&!['amount','quote_no','quote_file','shot','reimbursement_budget','anyway'].includes(n))say(n,'')});
+function refund(){if(hospital()){say('reimbursement_budget','');return}
+  const v=el('reimbursement_budget').value.replace(/\s/g,'');
+  if(!v){say('reimbursement_budget','');return;}
+  say('reimbursement_budget',!/^712/.test(v.padEnd(3,'712'.slice(v.length)))?'Must start with 712':(!/^\d{7}$/.test(v)&&document.activeElement!==el('reimbursement_budget')?'Must be 7 digits':''));}
+el('reimbursement_budget').addEventListener('input',refund);el('reimbursement_budget').addEventListener('blur',()=>setTimeout(refund));
+let turn=0;
+async function amount(){const mine=++turn,any=document.getElementById('anyway');any.hidden=true;f.anyway.checked=false;say('amount','');
+  if(!el('quote_no').value.trim()){say('quote_no','');return}
+  say('quote_no','Checking…',true);
+  let said='',quote='';const d=new FormData();for(const n of ['quote_no','amount'])d.append(n,el(n).value);
+  try{({said,quote}=await ask('check',d))}catch(e){if(mine===turn)say('quote_no','');return}
+  if(mine!==turn)return;
+  const words={match:'Matches the quote',vat:'This looks like the price with VAT. Write it before VAT',differs:'Does not match the quote','too-many':'Too many tries. '+(RULE==='flag'?'You can send it anyway':'Please try again tomorrow'),'not-a-number':'Write a number, before VAT'};
+  say('quote_no',{found:'Quote found','no-number':'Write the number printed on the quote','no-quote':'We could not find this quote. Check its number'}[quote],quote==='found');
+  if(quote==='found'&&el('amount').value.trim())say('amount',words[said],said==='match');
+  any.hidden=!(RULE==='flag'&&(quote==='no-quote'||['vat','differs','too-many'].includes(said)));}
+el('quote_file').addEventListener('change',async()=>{say('quote_file','');if(!el('quote_file').files.length)return;
+  const d=new FormData(),file=el('quote_file').files[0];d.append('quote_file',file);let j;say('quote_file','Reading…',true);
+  try{j=await ask('quote',d)}catch(e){j={}}
+  if(el('quote_file').files[0]!==file)return;say('quote_file','');
+  if(j.bad){say('quote_file',j.bad);return}
+  if(j.number){el('quote_no').value=j.number;amount()}});
+for(const n of ['amount','quote_no'])el(n).addEventListener('change',amount);
+f.addEventListener('submit',async e=>{e.preventDefault();const b=document.getElementById('send'),fail=document.getElementById('fail');b.disabled=true;b.textContent='Sending…';fail.textContent='';
+  try{const j=await ask('send',new FormData(f));
+    if(j.id){f.hidden=true;document.getElementById('rid').textContent=j.id;document.getElementById('done').hidden=false;scrollTo(0,0);return}
+    for(const x of f.elements)if(x.name&&x.name!=='anyway'&&!(['amount','quote_no'].includes(x.name)&&!j.bad[x.name]))say(x.name,j.bad[x.name]);
+    if(RULE==='flag'&&(j.bad.amount||j.bad.quote_no))document.getElementById('anyway').hidden=false;
+    fail.textContent='Check the marked fields';const first=[...f.elements].find(x=>j.bad[x.name]);if(first)first.focus();
+  }catch(err){fail.textContent=err.constructor.name==='Said'?err.message:'Could not send. Try again'}finally{b.disabled=false;b.textContent='Send'}});
+</script>
+</body>
+</html>
